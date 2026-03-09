@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Football Search - All Teams History</title>
+ <style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Navigation Bar */
+nav {
+    background: black;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 20px;
+    opacity: 0.8;
+}
+
+/* Section Styling */
+section {
+    padding: 40px;
+    margin: 30px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 15px;
+    box-shadow: 0 0 15px black;
+    transition: 0.4s;
+}
+
+section:hover {
+    transform: scale(1.02);
+}
+
+/* Cards */
+.card {
+    background: #111;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 5px solid #00ffcc;
+    border-radius: 10px;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #00ffcc;
+    color: black;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;   
+}
+
+button:hover {
+    background: white;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    margin-top: 40px;
+    font-size: 14px; 
+}
+
+
+</style>
+
+</head>
+<body>
+
+<h1>Football Search — Premier League & La Liga Teams</h1>
+ <a href="index.html" class="back-btn">⬅ Back to Home</a>
+
+<div class="search-box">
+    <input type="text" id="searchInput"
+    placeholder="Search for any team or football topic">
+    <button onclick="performSearch()">Search</button>
+</div>
+
+<div id="results"></div>
+
+<script>
+    const teams = {
+        // Premier League teams
+        "arsenal": {
+            logo: "https://i.ibb.co/603VqP6j/Arsenal.png",
+            league: "Premier League",
+            founded: "1886",
+            history: "Arsenal FC started in 1886 as Dial Square and later became Woolwich Arsenal. They are known for their long unbeaten league run in 2004.",
+            achievements: "13 League titles, 14 FA Cups, Community Shields, top European performances"
+        },
+        "manchester city": {
+            logo: "https://i.ibb.co/Psc9YXBf/LOGO-MCITY.png",
+            league: "Premier League",
+            founded: "1880",
+            history: "Manchester City began as St. Mark’s and grew into one of England’s most successful clubs with a strong style and big achievements.",
+            achievements: "Multiple Premier League titles, FA Cups, League Cups"
+        },
+        "chelsea": {
+            logo: "https://i.ibb.co/4RPCVttb/LOGO-CHELSEA.png",
+            league: "Premier League",
+            founded: "1905",
+            history: "Chelsea started in 1905 and rose to prominence in the 2000s, becoming one of England’s most competitive clubs.",
+            achievements: "Premier League titles, FA Cups, 2 UEFA Champions League trophies"
+        },
+        "liverpool": {
+            logo: "https://i.ibb.co/CptRpDSC/Liverpool.png",
+            league: "Premier League",
+            founded: "1892",
+            history: "Liverpool is one of the most historic clubs in football, famous for European success and passionate fans.",
+            achievements: "Multiple league titles and 6 European Cups/UEFA Champions Leagues"
+        },
+        "manchester united": {
+            logo: "https://i.ibb.co/qYdMJGPz/Logo-Manchester-Utd-DLS-512x512.png",
+            league: "Premier League",
+            founded: "1878",
+            history: "Manchester United started in 1878 and became one of the most successful clubs in England and Europe.",
+            achievements: "20 English titles, 3 Champions League trophies, many domestic cups"
+        },
+        // ... Add other Premier League teams here following the same structure
+        
+        // La Liga teams
+        "barcelona": {
+            logo: "https://i.ibb.co/d0qBmTC5/Logo-barcelona.png",
+            league: "La Liga",
+            founded: "1899",
+            history: "FC Barcelona was founded in 1899 and is one of the biggest clubs in the world with a rich history of success.",
+            achievements: "Multiple La Liga titles, Copa del Rey trophies, and 5 UEFA Champions League wins"
+        },
+        "real madrid": {
+            logo: "https://i.ibb.co/cKNZVh5c/Logo-Real-Madrid.png",
+            league: "La Liga",
+            founded: "1902",
+            history: "Real Madrid, founded in 1902, is one of football’s most successful clubs historically and financially. :contentReference[oaicite:2]{index=2}",
+            achievements: "Record La Liga titles and a record number of UEFA Champions League trophies"
+        },
+        "atletico madrid": {
+            logo: "https://i.ibb.co/cSd0bYRM/dls-512x512-logo-atletico-madrid.png",
+            league: "La Liga",
+            founded: "1903",
+            history: "Atletico Madrid became a major competitor in Spanish football with strong defensive identity and frequent title challenges.",
+            achievements: "La Liga titles, Copa del Rey and European trophies"
+        },
+        "real betis": {
+            logo: "https://i.ibb.co/twtHK3jN/Logo-Real-Betis-Dream-League-Soccer-1.png",
+            league: "La Liga",
+            founded: "1907",
+            history: "Real Betis is a historic club known for passionate fans and memorable El Clásico matches.",
+            achievements: "La Liga wins and Copa del Rey titles"
+        }
+        // ... Add all remaining La Liga teams following this structure
+    };
+
+function performSearch() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const resultsDiv = document.getElementById("results");
+    resultsDiv.innerHTML = "";
+
+    let foundAny = false;
+
+    for (const key in teams) {
+        if (key.includes(input) || teams[key].league.toLowerCase().includes(input) || input === "") {
+            foundAny = true;
+            const t = teams[key];
+            resultsDiv.innerHTML += `
+                <div class="team-card">
+                    <img src="${t.logo}" alt="${key} logo">
+                    <div class="team-info">
+                        <h3>${key.charAt(0).toUpperCase() + key.slice(1)} (${t.league})</h3>
+                        <p><strong>Founded:</strong> ${t.founded}</p>
+                        <p><strong>History:</strong> ${t.history}</p>
+                        <p><strong>Achievements:</strong> ${t.achievements}</p>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    if (!foundAny) {
+        resultsDiv.innerHTML = "<p>No results found. Try another search.</p>";
+    }
+}
+</script>
+
+</body>
+</html>
