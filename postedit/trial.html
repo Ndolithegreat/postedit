@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Football Academy Trial Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            background-color: #000000;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #000000;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 2px solid #000000;
+        }
+
+        nav a:hover {
+            background-color: #000000;
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            background: white;
+            width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #000307;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input[type="submit"] {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #000000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #000000;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background: #000000;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background-color: #000000;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #4BB543;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h1>⚽ Football Academy Trials</h1>
+    <p>Apply now to join our upcoming football trials!</p>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="news.html">News</a>
+    <a href="analysis.html">Match Analysis</a>
+    <a href="player.html">Player Spotlight</a>
+    <a href="search.html">Search</a>
+   
+    <a href="trial.html">Trial Application</a>
+</nav>
+
+<!-- Form Container -->
+<div class="container">
+    <h2>Application Form</h2>
+
+    <form id="trialForm">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required>
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="8" max="25" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" required>
+
+        <label for="position">Preferred Position</label>
+        <select id="position" name="position" required>
+            <option value="">--Select Position--</option>
+            <option value="goalkeeper">Goalkeeper</option>
+            <option value="defender">Defender</option>
+            <option value="midfielder">Midfielder</option>
+            <option value="forward">Forward</option>
+        </select>
+
+        <label for="experience">Football Experience</label>
+        <textarea id="experience" name="experience" rows="4" placeholder="Describe your football experience..." required></textarea>
+
+        <input type="submit" value="Submit Application">
+    </form>
+
+    <div class="success-message" id="successMessage">
+        ✅ Application Sent Successfully!
+    </div>
+
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+</div>
+
+<script>
+    // Handle form submission
+    document.getElementById("trialForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Prevent page reload
+
+        // Show success message
+        document.getElementById("successMessage").style.display = "block";
+
+        // Optional: reset form
+        document.getElementById("trialForm").reset();
+    });
+</script>
+
+</body>
+</html>
